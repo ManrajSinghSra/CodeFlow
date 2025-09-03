@@ -12,7 +12,7 @@ export const create=async(req,res)=>{
             return res.status(400).json({error:error.array()})
         }  
 
-    const {name}=req.body
+    const {name,technologies,description}=req.body
     if(!name){
         throw new Error("Name Cannot be NULL")
     }
@@ -28,7 +28,7 @@ export const create=async(req,res)=>{
     if(ifExist){
         throw new Error("Project already exists")
     }
-    const newProject=await Project.create({name,users:user})
+    const newProject=await Project.create({name,description,technologies,users:user})
      
     res.status(200).json({data:newProject})
         
@@ -37,4 +37,19 @@ export const create=async(req,res)=>{
     }
 
 
+}
+
+export const allProjects=async(req,res)=>{
+    try {
+        const {_id}=req.user
+
+        const data=await Project.find({users:_id}).populate("users",["fullName.firstName"])
+
+        if(data.length===0){
+            return res.json({data:"No Projects"})
+        }
+        res.status(200).json({data})
+    } catch (error) {
+        res.status(400).json({error:error.message})
+    }
 }
