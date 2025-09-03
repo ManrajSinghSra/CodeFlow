@@ -6,16 +6,17 @@ import { BsFillLightningFill } from "react-icons/bs";
 
 import { Mail,Lock } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useState } from "react";
-import { useUser } from "../context/user.jsx";
+import { useState } from "react"; 
 import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/user.js";
 
 export const Login = () => {
-
-    const {setAuth} =useUser(); 
+  
 
     const nav=useNavigate()
 
+    const dispath=useDispatch()
     const [user,setUser]=useState({emailId:"",password:""})
 
     const handleSubmit=(e)=>{
@@ -30,7 +31,10 @@ export const Login = () => {
                 nav("/login")
             }
             else{
-                 setAuth(res.data.data);
+                 console.log(res.data);
+
+                 dispath(addUser(res.data.data))
+                  
                  nav("/")
             }
 
