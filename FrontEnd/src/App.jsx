@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import {Login} from './pages/Login' 
 import {Provider} from "react-redux"
 import { store } from './utils/store';
+import TextEditor from './pages/TextEditor';
 const App = () => {
   return (
     <Provider store={store}>
@@ -13,6 +14,7 @@ const App = () => {
           <Route path='/' element={<Home/>}/>
           <Route path='/login' element={<Login/>}/>
           <Route path='/register' element={<Register/>}/>
+           <Route path='/editor' element={<TextEditor/>}/>
         </Routes>
          <ToastContainer 
          theme="dark"

@@ -7,3 +7,5 @@ export const projectRouter=Router();
 
 projectRouter.post("/create",[body("name").isString().withMessage("Name Cannot be Empty")],Auth,projectC.create);
 projectRouter.get("/all",Auth,projectC.allProjects)
+
+// projectRouter.put("/add",Auth,body("users").isArray({min:1}).withMessage("Users must be an Array of Strings."),projectC.addUser)

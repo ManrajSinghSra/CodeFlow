@@ -7,7 +7,7 @@ export const UserProjectsInfo = ({ len ,col}) => {
         <>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 items-center gap-10">
 
-                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between outline-[.1em] border-[#293544]">
+                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between  border border-gray-600">
 
                     <div>
                         <h1 className="text-3xl font-bold">Total Projects </h1><br />
@@ -19,7 +19,7 @@ export const UserProjectsInfo = ({ len ,col}) => {
                     </div>
                 </div> 
 
-                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between outline-[.1em] border-[#293544]">
+                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between border border-gray-600">
 
                     <div>
                         <h1 className="text-3xl font-bold">Active Projects </h1><br />
@@ -31,7 +31,7 @@ export const UserProjectsInfo = ({ len ,col}) => {
                 </div>
                 {/* need to do it afterwards */}
 
-                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between outline-[.1em] border-[#293544]">
+                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between border border-gray-600">
 
                     <div>
                         <h1 className="text-3xl font-bold">Collaborations </h1><br />
@@ -42,7 +42,7 @@ export const UserProjectsInfo = ({ len ,col}) => {
                     </div>
                 </div>
 
-                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between outline-[.1em] border-[#293544]">
+                <div className="bg-[#1f2937] !px-5 !py-10 rounded-2xl flex justify-between border border-gray-600">
 
                     <div>
                         <h1 className="text-3xl font-bold">This Week </h1><br />

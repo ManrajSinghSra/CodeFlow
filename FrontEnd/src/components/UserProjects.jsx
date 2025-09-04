@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { ProjectCard } from "./ProjectCard"
 import { Modal } from "antd";
+import axios  from "../../config/axios.js";
  
-export const UserProjects = ({isOpen,setOpen,projects,handleOk,noProject,makeAProject}) => {
+export const UserProjects = ({newProject,setNew,handleOk,isOpen,setOpen,projects,noProject }) => {
+
+    
   return (
-    <> <div className="bg-[#1f2937] !mt-10 !p-10 rounded-4xl">
+    <> <div className="bg-[#1f2937] border border-gray-600 !mt-10 !p-10 rounded-4xl">
 
         <div className="flex justify-between">
           
@@ -19,16 +23,16 @@ export const UserProjects = ({isOpen,setOpen,projects,handleOk,noProject,makeAPr
             </div> 
             <div></div>
             <div>
-              <button className="bg-blue-700 text-3xl font-bold !p-7 rounded-3xl" onClick={makeAProject}>
+              <button className="bg-blue-700 text-3xl font-bold !p-7 rounded-3xl" onClick={()=>  setOpen(!isOpen)  }>
                 <h1>New Project</h1>
               </button>
               <Modal open={isOpen} 
                onCancel={() => setOpen(false)}
                onOk={handleOk}>
-                    <form action="">
-                      Name: <input type="text" name="name" className="!bg-white"/> <br />
-                      Technology: <input type="text" name="technologies"  className="!bg-white" /><br />
-                      Description : <input type="descrition"  className="!bg-white"/>
+                    <form>
+                      Name: <input type="text" name="name" value={newProject.name} className="!bg-white" onChange={(e)=>setNew({...newProject,name:e.target.value})}/> <br />
+                      Technology: <input type="text" name="technologies" value={newProject.technologies}   className="!bg-white" onChange={(e)=>setNew({...newProject,technologies:e.target.value})}/><br />
+                      Description : <input type="text" name="description" value={newProject.description} className="!bg-white" onChange={(e)=>setNew({...newProject,description:e.target.value})}/>
                     </form>
                 </Modal>
             </div>
@@ -37,9 +41,10 @@ export const UserProjects = ({isOpen,setOpen,projects,handleOk,noProject,makeAPr
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 items-center gap-10">
          
-          {Array.isArray(projects) && projects.map((curr,i)=>{
+          {Array.isArray(projects) && projects.map((curr)=>{
+       
             return(<>
-            <ProjectCard key={i} proj={curr} />
+            <ProjectCard key={curr._id} proj={curr} />
             </>)
           })}
           {noProject && <h1 className="text-4xl">There is Currectly no Project</h1>}
